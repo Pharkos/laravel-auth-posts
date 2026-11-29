@@ -67,7 +67,9 @@
     <section class="card shadow-sm border-0">
         <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
             <h2 class="h6 mb-0">I tuoi ultimi post</h2>
-            <a href="{{ route('profile.posts') }}" class="small">Vedi tutti →</a>
+            <a href="{{ route('profile.posts') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                Vedi tutti<i class="bi bi-chevron-right ms-1"></i>
+            </a>
         </div>
 
         <ul class="list-group list-group-flush">

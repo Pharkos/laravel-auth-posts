@@ -2,12 +2,15 @@
 
 @section('content')
 
-    {{-- Intestazione: torna al profilo + titolo --}}
+    {{-- Torna alla dashboard del profilo --}}
+    <x-back-link :href="route('profile')">Torna al profilo</x-back-link>
+
+    {{-- Intestazione: titolo + pulsante "Nuovo post" --}}
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="h2 mb-0">I miei post</h1>
 
-        <a href="{{ route('profile') }}" class="btn btn-outline-secondary btn-sm">
-            ← Torna al profilo
+        <a href="{{ route('posts.create') }}" class="btn btn-primary">
+            + Nuovo post
         </a>
     </div>
 

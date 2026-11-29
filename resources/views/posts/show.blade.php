@@ -3,9 +3,7 @@
 @section('content')
 
     {{-- Torna alla lista dei post --}}
-    <a href="{{ route('posts.index') }}" class="btn btn-link px-0 mb-3">
-        ← Torna ai post
-    </a>
+        <x-back-link :href="route('posts.index')">Torna ai post</x-back-link>
 
     {{-- col-lg-8 mx-auto: testo centrato e non troppo largo, più facile da leggere --}}
     <article class="card shadow-sm col-lg-8 mx-auto">
