@@ -65,7 +65,7 @@ class PostImageTest extends TestCase
             'title' => 'Post',
             'content' => 'Contenuto',
             'image' => UploadedFile::fake()->create('documento.pdf', 100, 'application/pdf'),
-        ])->assertSessionHasErrors('image');
+            ])->assertSessionHasErrors(['image' => "Il file deve essere un'immagine."]);
 
         $this->assertDatabaseCount('posts', 0);
     }
@@ -79,7 +79,7 @@ class PostImageTest extends TestCase
             'title' => 'Post',
             'content' => 'Contenuto',
             'image' => UploadedFile::fake()->create('grande.jpg', 3000, 'image/jpeg'),
-        ])->assertSessionHasErrors('image');
+            ])->assertSessionHasErrors(['image' => "L'immagine non può superare i 2 MB."]);
 
         $this->assertDatabaseCount('posts', 0);
     }
