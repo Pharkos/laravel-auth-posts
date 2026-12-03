@@ -58,8 +58,17 @@
         accept="image/jpeg,image/png,image/webp"
         class="form-control @error('image') is-invalid @enderror"
     >
-    <div class="form-text">JPG, PNG o WEBP, massimo 2 MB.</div>
+        <div class="form-text">JPG, PNG o WEBP, massimo 2 MB.</div>
     @error('image')
         <div class="invalid-feedback">{{ $message }}</div>
     @enderror
+
+    {{-- Anteprima della nuova immagine: nascosta (d-none) finché non si sceglie un file.
+         La mostra resources/js/image-preview.ts --}}
+    <img
+        id="image-preview"
+        alt="Anteprima della nuova immagine"
+        class="img-thumbnail mt-2 d-none"
+        style="max-height: 150px;"
+    >
 </div>
