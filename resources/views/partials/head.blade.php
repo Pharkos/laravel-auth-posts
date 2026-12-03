@@ -8,7 +8,7 @@
     {{-- Descrizione della pagina, letta dai motori di ricerca --}}
     <meta name="description" content="{{ $metaDescription ?? 'Blog sviluppato con Laravel 12' }}">
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.ts'])
 
     {{-- Titolo nella scheda del browser: "Pagina · Auth & Posts" --}}
     <title>{{ isset($pageTitle) ? $pageTitle . ' · ' : '' }}Auth &amp; Posts</title>
