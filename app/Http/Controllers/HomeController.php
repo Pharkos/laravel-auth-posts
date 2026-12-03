@@ -9,8 +9,9 @@ class HomeController extends Controller
 {
     public function __invoke()
     {
-        // Ultimi 3 post con il loro autore (with('user') evita il problema N+1)
-        $latestPosts = Post::with('user')->latest()->take(3)->get();
+        // Ultimi 6 post con il loro autore (with('user') evita il problema N+1):
+        // due righe complete da 3 card su desktop
+        $latestPosts = Post::with('user')->latest()->take(6)->get();
 
         return view('home', [
             'pageTitle' => 'Home',

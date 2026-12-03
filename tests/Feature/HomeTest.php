@@ -19,16 +19,16 @@ class HomeTest extends TestCase
             ->assertSee('Non ci sono ancora post.');
     }
 
-    public function test_home_shows_only_the_three_latest_posts(): void
+    public function test_home_shows_only_the_six_latest_posts(): void
     {
-        // Un post vecchio che NON deve comparire
+        // Un post vecchio che NON deve comparire (il settimo)
         Post::factory()->create([
             'title' => 'Post più vecchio',
             'created_at' => now()->subDays(10),
         ]);
 
-        // Tre post recenti che devono comparire
-        $latestPosts = Post::factory()->count(3)->create();
+        // Sei post recenti che devono comparire
+        $latestPosts = Post::factory()->count(6)->create();
 
         $response = $this->get('/')->assertOk();
 
@@ -37,5 +37,8 @@ class HomeTest extends TestCase
         }
 
         $response->assertDontSee('Post più vecchio');
+
+        // Controlla anche il numero esatto di post passati alla view
+        $response->assertViewHas('latestPosts', fn ($posts) => $posts->count() === 6);
     }
 }

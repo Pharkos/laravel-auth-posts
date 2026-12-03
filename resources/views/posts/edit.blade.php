@@ -5,9 +5,7 @@
 <div class="col-lg-8 mx-auto">
 
     {{-- Torna al dettaglio del post --}}
-    <a href="{{ route('posts.show', $post) }}" class="btn btn-link px-0 mb-3">
-        ← Torna al post
-    </a>
+            <x-back-link :href="route('posts.show', $post)">Torna al post</x-back-link>
 
     <div class="card shadow-sm">
         <div class="card-body p-4">

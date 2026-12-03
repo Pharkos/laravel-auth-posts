@@ -5,9 +5,7 @@
 <div class="col-md-8 col-lg-6 mx-auto">
 
     {{-- Torna alla pagina delle informazioni personali --}}
-    <a href="{{ route('profile.information') }}" class="btn btn-link px-0 mb-3">
-        ← Torna ai dati personali
-    </a>
+        <x-back-link :href="route('profile.information')">Torna ai dati personali</x-back-link>
 
     <div class="card shadow-sm">
         <div class="card-body p-4">

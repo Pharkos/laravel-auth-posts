@@ -24,4 +24,15 @@ class PostRequest extends FormRequest
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
+
+    // Messaggi personalizzati per l'immagine: più chiari di quelli generati automaticamente
+    // Formato: 'campo.regola' => 'messaggio'
+    public function messages(): array
+    {
+        return [
+            'image.image' => "Il file deve essere un'immagine.",
+            'image.mimes' => 'Formati consentiti: JPG, PNG o WEBP.',
+            'image.max' => "L'immagine non può superare i 2 MB.",
+        ];
+    }
 }

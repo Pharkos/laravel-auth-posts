@@ -20,10 +20,25 @@
 
     </main>
 
-    {{-- Footer --}}
+       {{-- Footer: autore a sinistra, progetto e link GitHub a destra --}}
     <footer class="bg-white border-top py-3 mt-auto">
-        <div class="container text-center text-muted small">
-            &copy; {{ date('Y') }} Laravel Auth &amp; Posts
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-muted">
+
+            <span>
+                &copy; {{ date('Y') }} <strong class="text-dark">Vakhtang Pharkosadze</strong>
+            </span>
+
+            <span class="d-flex align-items-center gap-3">
+                Laravel Auth &amp; Posts
+                {{-- rel="noopener": la nuova scheda non può controllare questa pagina --}}
+                <a href="https://github.com/Pharkos/laravel-auth-posts"
+                   class="link-secondary fs-5"
+                   target="_blank" rel="noopener"
+                   aria-label="Codice del progetto su GitHub">
+                    <i class="bi bi-github"></i>
+                </a>
+            </span>
+
         </div>
     </footer>
 

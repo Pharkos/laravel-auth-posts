@@ -29,7 +29,9 @@
 <section>
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2 class="h4 mb-0">Ultimi post</h2>
-        <a href="{{ route('posts.index') }}" class="small">Vedi tutti →</a>
+               <a href="{{ route('posts.index') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+            Vedi tutti<i class="bi bi-chevron-right ms-1"></i>
+        </a>
     </div>
 
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
